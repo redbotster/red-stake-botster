@@ -1,0 +1,16 @@
+{
+  "name": "@se-2/foundry",
+  "version": "0.0.1",
+  "scripts": {
+    "account": "node script/ListAccount.js",
+    "chain": "anvil --config-out localhost.json",
+    "compile": "forge compile",
+    "deploy": "forge script script/Deploy.s.sol --broadcast --rpc-url ${1:-localhost}",
+    "flatten": "forge flatten",
+    "format": "forge fmt",
+    "generate": "node script/GenerateAccount.js",
+    "lint": "forge fmt --check",
+    "test": "forge test -vvv",
+    "verify": "forge verify-contract"
+  }
+}

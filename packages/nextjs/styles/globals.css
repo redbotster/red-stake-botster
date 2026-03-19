@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@plugin "daisyui" {
+  themes:
+    light --prefersdark,
+    dark;
+}
+
+/* ── Red Lobster / Crimson Ocean ── */
+
+@plugin "daisyui/theme" {
+  name: "light";
+
+  --color-primary: #c41230;
+  --color-primary-content: #ffffff;
+  --color-secondary: #8b0000;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d4a24e;
+  --color-accent-content: #1a0a0a;
+  --color-neutral: #1a0a0a;
+  --color-neutral-content: #fef2f2;
+  --color-base-100: #1a0a0a;
+  --color-base-200: #120707;
+  --color-base-300: #2a1010;
+  --color-base-content: #fef2f2;
+  --color-info: #d4a24e;
+  --color-success: #22c55e;
+  --color-warning: #d4a24e;
+  --color-error: #ff4444;
+
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --tt-tailw: 6px;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  --color-primary: #c41230;
+  --color-primary-content: #ffffff;
+  --color-secondary: #8b0000;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d4a24e;
+  --color-accent-content: #1a0a0a;
+  --color-neutral: #fef2f2;
+  --color-neutral-content: #1a0a0a;
+  --color-base-100: #1a0a0a;
+  --color-base-200: #120707;
+  --color-base-300: #2a1010;
+  --color-base-content: #fef2f2;
+  --color-info: #d4a24e;
+  --color-success: #22c55e;
+  --color-warning: #d4a24e;
+  --color-error: #ff4444;
+
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+
+  --tt-tailw: 6px;
+  --tt-bg: var(--color-primary);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #120707 0%, #1a0a0a 40%, #0d0505 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+}
+
+:root,
+[data-theme] {
+  background: #120707;
+}
+
+.btn {
+  @apply shadow-md;
+}
+
+.btn.btn-ghost {
+  @apply shadow-none;
+}
+
+.link {
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  opacity: 80%;
+}
+
+/* Lobster red glow effects */
+.glow-red {
+  box-shadow: 0 0 30px rgba(196, 18, 48, 0.3), 0 0 60px rgba(196, 18, 48, 0.1);
+}
+
+.glow-red-sm {
+  box-shadow: 0 0 15px rgba(196, 18, 48, 0.2), 0 0 30px rgba(196, 18, 48, 0.05);
+}
+
+.glow-gold {
+  text-shadow: 0 0 20px rgba(212, 162, 78, 0.5);
+}
+
+.text-gradient-red {
+  background: linear-gradient(135deg, #ff4444 0%, #c41230 50%, #8b0000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f5d78e 0%, #d4a24e 50%, #b8860b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-lobster {
+  background: linear-gradient(145deg, rgba(42, 16, 16, 0.8) 0%, rgba(26, 10, 10, 0.95) 100%);
+  border: 1px solid rgba(196, 18, 48, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.card-lobster:hover {
+  border-color: rgba(196, 18, 48, 0.4);
+}
+
+/* Animated wave border */
+.wave-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #c41230, #d4a24e, #c41230, transparent);
+  opacity: 0.6;
+}

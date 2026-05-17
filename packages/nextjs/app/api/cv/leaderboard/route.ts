@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getDb, weiSecondsToBotster } from "~~/utils/db";
 
+export const revalidate = 30;
+
 export async function GET() {
   const sql = getDb();
 
